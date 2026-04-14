@@ -49,3 +49,12 @@ Finally, I utilized AI assistance to structure this transparency document.
 
 * **Prompt:** "Help me draft an `Llm-prompts.md` file that explains my workflow with you. I want to highlight that I validated every technical decision, especially the compatibility workarounds for macOS 12 and the dynamic deletion logic in the cart."
 * **Purpose:** This ensured the documentation clearly communicates that while the AI acted as a productivity co-pilot, the architectural design and critical debugging—such as version downgrading and handling Stale Element-like behaviors—were directed by human technical judgment.
+
+## 7. CI/CD Pipeline & Dependency Troubleshooting
+During the implementation of GitHub Actions, a compatibility conflict emerged between the legacy Playwright version (required for macOS 12) and the modern Ubuntu environments used by GitHub runners.
+
+* **The Problem:** The Ubuntu 24.04 (Noble) runner failed to install browser dependencies because of a missing library candidate (`libasound2`), which has been renamed in newer Linux distributions.
+* **The AI Prompt:** "My GitHub Action is failing with 'Package libasound2 has no installation candidate' while using Playwright 1.37. How can I resolve this without breaking my local legacy environment?"
+* **The Solution & Human Validation:** * I decided to pin the GitHub runner to `ubuntu-22.04` (Jammy), which still maintains the naming conventions for the required libraries. 
+    * I also implemented a dynamic upgrade step (`npm install -D @playwright/test@latest`) within the CI pipeline. This allows the cloud environment to use modern binaries while keeping my local `package.json` stable for macOS 12 development.
+* **Result:** A successful "Green Build" in the cloud that mirrors the local test execution, demonstrating a balance between legacy support and modern CI practices.

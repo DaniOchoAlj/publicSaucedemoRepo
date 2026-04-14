@@ -1,13 +1,13 @@
 name: Playwright Tests
 on:
   push:
-    branches: [ main ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, master ]
 jobs:
   test:
     timeout-minutes: 60
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04 
     steps:
     - uses: actions/checkout@v4
     
@@ -18,8 +18,13 @@ jobs:
     - name: Install dependencies
       run: npm install
 
+    # Actualizamos Playwright a la última versión SOLO en el CI 
+    # para que sea compatible con las librerías de Ubuntu
+    - name: Upgrade Playwright for CI
+      run: npm install -D @playwright/test@latest
+
     - name: Install Playwright Browsers
-      run: npx playwright install --with-deps
+      run: npx playwright install --with-deps chromium firefox
 
     - name: Run Playwright tests
       run: npx playwright test
